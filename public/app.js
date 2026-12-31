@@ -120,6 +120,7 @@ function addXp(amount) {
 
 document.querySelectorAll(".nav-item").forEach((button) => button.addEventListener("click", () => showView(button.dataset.view)));
 document.querySelectorAll("[data-go]").forEach((button) => button.addEventListener("click", () => showView(button.dataset.go)));
+window.addEventListener("hashchange", () => showView(getHashView()));
 document.querySelector("#mobileMenu").addEventListener("click", () => document.querySelector(".sidebar").classList.toggle("open"));
 document.querySelector("#themeToggle").addEventListener("click", () => document.body.classList.toggle("light"));
 
