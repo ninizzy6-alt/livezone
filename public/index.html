@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08111f" />
+    <title>LIVEZONE - Sports, communities, clips</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <script>window.LIVEZONE_API_AVAILABLE = location.port === "3000";</script>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#home" aria-label="LIVEZONE home">
+          <span class="brand-mark">LZ</span>
+          <span>LIVEZONE</span>
+        </a>
+        <nav aria-label="Primary navigation">
+          <button class="nav-item active" data-view="home"><span>⌂</span> Home</button>
+          <button class="nav-item" data-view="live"><span>◉</span> Live</button>
+          <button class="nav-item" data-view="communities"><span>◎</span> Communities</button>
+          <button class="nav-item" data-view="studio"><span>◈</span> Studio</button>
+          <button class="nav-item" data-view="clips"><span>▶</span> Clips</button>
+        </nav>
+        <div class="sidebar-footer">
+          <a href="#legal">Legal</a>
+          <button id="themeToggle" type="button">☼ Theme</button>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+          <label class="search">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Search teams, leagues, communities..." />
+          </label>
+          <div class="top-actions">
+            <button class="icon-button" type="button" aria-label="Notifications">♢</button>
+            <div class="xp"><span>LV</span><strong id="levelValue">1</strong></div>
+            <button class="avatar" type="button" aria-label="Account">AZ</button>
+          </div>
+        </header>
+
+        <div class="content">
+          <section class="view active" id="home">
+            <div class="hero">
+              <div>
+                <span class="eyebrow">Tonight's spotlight</span>
+                <h1>Feel every moment.</h1>
+                <p>Live scores, fan communities and match-day conversations in one place.</p>
+              </div>
+              <button class="primary" data-go="live">Watch live scores <span>→</span></button>
+            </div>
+
+            <div class="section-heading">
+              <div>
+                <span class="status-dot"></span>
+                <h2>Live now</h2>
+              </div>
+              <button class="text-button" data-go="live">View all</button>
+            </div>
+            <div class="match-grid" id="featuredMatches"></div>
+          </section>
+
+          <section class="view" id="live">
+            <div class="page-heading">
+              <div><span class="eyebrow">Live centre</span><h1>Matches</h1></div>
+              <div class="sport-filters" id="sportFilters"></div>
+            </div>
+            <div class="match-grid expanded" id="liveMatches"></div>
+          </section>
+
+          <section class="view" id="communities">
+            <div class="page-heading">
+              <div><span class="eyebrow">Fan network</span><h1>Communities</h1></div>
+              <button class="primary" id="createCommunity">Create community</button>
+            </div>
+            <div class="community-grid" id="communityGrid"></div>
+          </section>
+
+          <section class="view" id="studio">
+            <div class="page-heading">
+              <div><span class="eyebrow">Creator tools</span><h1>Studio</h1></div>
+            </div>
+            <div class="studio-layout">
+              <div class="camera-card">
+                <video id="camera" autoplay playsinline muted></video>
+                <div class="camera-placeholder" id="cameraPlaceholder">
+                  <span>◉</span>
+                  <strong>Camera is off</strong>
+                  <p>Use localhost or HTTPS to enable camera access.</p>
+                </div>
+                <button class="record-button" id="cameraToggle" type="button">Enable camera</button>
+              </div>
+              <aside class="studio-panel">
+                <h2>Post setup</h2>
+                <label>Title<input id="clipTitle" type="text" placeholder="Match reaction..." /></label>
+                <label>Category<select id="clipCategory"><option>Football</option><option>Basketball</option><option>Cricket</option></select></label>
+                <button class="primary full" id="saveClip">Save to clips</button>
+              </aside>
+            </div>
+          </section>
+
+          <section class="view" id="clips">
+            <div class="page-heading">
+              <div><span class="eyebrow">Highlights</span><h1>Clips</h1></div>
+            </div>
+            <div class="clip-grid" id="clipGrid"></div>
+          </section>
+
+          <section class="view" id="legal">
+            <div class="legal-card">
+              <span class="eyebrow">Transparency</span>
+              <h1>Legal</h1>
+              <p>LIVEZONE is a demo application. Community content and sports feeds must be reviewed for the countries where this service operates.</p>
+              <p>Third-party sports data, trademarks and match details remain property of their respective owners.</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
